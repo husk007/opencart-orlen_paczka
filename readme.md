@@ -1,13 +1,27 @@
-# Opencart Paczka w Ruchu - moduł wysyłki
-Przedstawiam Państwu mój autorski moduł wysyłki Paczka w Ruchu do Opencarta w wersji 3.0. Moduł można wykorzystywać w celach komercyjnych.
+# OpenCart ORLEN Paczka (dawniej Paczka w Ruchu)
 
-# Instalacja
-Pobierz paczkę zip do Twojej wersji opencarta i zainstaluj ją korzystając z instalatora wbudowanego w Opencart
+Moduł wysyłki dla OpenCart 3.x dostosowany do aktualnego API ORLEN Paczka.
 
-# Wsparcie
-Moduł został udostępniony za darmo, dlatego prosimy wszystkich jego użytkowników o dobrowolne finansowe wsparcie autora. Dzięki waszym datkom będę w stanie dalej rozwijać ten i pozostałe darmowe moduły do Opencarta.
+## Co nowego
+- integracja z REST API ORLEN Paczka (synchronizacja punktów),
+- obsługa zwrotów operacyjnych,
+- generowanie kodów nadania (bez wymuszania generowania etykiet),
+- obsługa wyboru punktu/APM na mapie OP i przekazanie danych punktu do komentarza zamówienia.
 
-Wesprzyj rozwój tego oprogramowania - https://paypal.me/pools/c/8p6PzJtLZ3
+## Instalacja
+1. Zainstaluj rozszerzenie przez instalator OpenCart.
+2. Odśwież modyfikacje OCMOD.
+3. W konfiguracji metody wysyłki ORLEN Paczka ustaw:
+   - adres API,
+   - ID partnera,
+   - klucz API,
+   - adres mapy OP.
+4. Zsynchronizuj listę punktów przyciskiem „odśwież”.
 
-# Możliwe problemy
-Jeżeli po instalacji, brakuje opisów, skopiuj pliki tłumaczenia language/pl-PL/extension/shipping do właściwego katalogu w Twoim sklepie.
+## API
+Wykorzystywane endpointy:
+- `GET /v1/points`
+- `POST /v1/shipments`
+- `POST /v1/returns`
+
+> Uwaga: nazwy pól w odpowiedziach API mogą się różnić między środowiskami. Moduł mapuje najczęściej używane aliasy.

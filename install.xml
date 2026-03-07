@@ -1,8 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
 <modification>
-  <code>paczkawruchu</code>
-  <name>Moduł wysyłki Paczka w Ruchu</name>
-  <version>1.1.0</version>
+  <code>orlen_paczka</code>
+  <name>ORLEN Paczka - checkout, mapa OP i kody nadania</name>
+  <version>2.0.0</version>
   <author>avatecpl@gmail.com</author>
   <link>https://avatec.pl</link>
+
+  <file path="catalog/view/theme/*/template/checkout/shipping_method.twig">
+    <operation>
+      <search><![CDATA[{{ text_comments }}]]></search>
+      <add position="after"><![CDATA[
+<div id="orlen-op-picker" style="display:none;margin:15px 0;padding:15px;border:1px solid #ddd;">
+  <strong>ORLEN Paczka:</strong>
+  <div id="orlen-selected-point" style="margin:8px 0;">Nie wybrano punktu / APM.</div>
+  <button type="button" id="orlen-open-map" class="btn btn-default btn-sm">Wybierz punkt na mapie OP</button>
+</div>
+<script type="text/javascript">
+(function() {
+  function toggleOrlenPicker() {
+    var selected = $('input[name="shipping_method"]:checked').val() || '';
+    $('#orlen-op-picker').toggle(selected.indexOf('paczkawruchu.') === 0);
+  }
+
+  $(document).on('change', 'input[name="shipping_method"]', toggleOrlenPicker);
+  toggleOrlenPicker();
+
+  $(document).on('click', '#orlen-open-map', function() {
+    var mapUrl = '{{ shipping_paczkawruchu_map_url|default("https://mapa.orlenpaczka.pl") }}';
+    window.open(mapUrl, 'orlen_map', 'width=1200,height=800');
+  });
+
+  window.addEventListener('message', function(event) {
+    if (!event || !event.data || !event.data.pointId) {
+      return;
+    }
+
+    $.post('index.php?route=extension/shipping/paczkawruchu/savePoint', {
+      point_id: event.data.pointId,
+      point_name: event.data.name || '',
+      point_type: event.data.type || '',
+      point_address: event.data.address || ''
+    }, function(resp) {
+      if (resp && resp.success) {
+        $('#orlen-selected-point').text((event.data.name || event.data.pointId) + ' [' + (event.data.type || 'POP/APM') + ']');
+      }
+    }, 'json');
+  });
+})();
+</script>
+      ]]></add>
+    </operation>
+  </file>
+
+  <file path="catalog/controller/checkout/confirm.php">
+    <operation>
+      <search><![CDATA[$order_id = $this->model_checkout_order->addOrder($order_data);]]></search>
+      <add position="before"><![CDATA[
+if (!empty($this->session->data['paczkawruchu_point'])) {
+  $point = $this->session->data['paczkawruchu_point'];
+  $order_data['comment'] .= "\nORLEN_POINT_ID: " . (isset($point['id']) ? $point['id'] : '');
+  $order_data['comment'] .= "\nORLEN_POINT_NAME: " . (isset($point['name']) ? $point['name'] : '');
+  $order_data['comment'] .= "\nORLEN_POINT_TYPE: " . (isset($point['type']) ? $point['type'] : '');
+  $order_data['comment'] .= "\nORLEN_POINT_ADDRESS: " . (isset($point['address']) ? $point['address'] : '');
+}
+      ]]></add>
+    </operation>
+  </file>
 </modification>

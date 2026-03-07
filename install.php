@@ -25,3 +25,8 @@ copy(
     __DIR__ . '/catalog/model/extension/shipping/paczkawruchu.php',
     $dir . 'catalog/model/extension/shipping/paczkawruchu.php'
 );
+
+copy(
+    __DIR__ . '/catalog/controller/extension/shipping/paczkawruchu.php',
+    $dir . 'catalog/controller/extension/shipping/paczkawruchu.php'
+);
