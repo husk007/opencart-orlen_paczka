@@ -25,3 +25,12 @@ Wykorzystywane endpointy:
 - `POST /v1/returns`
 
 > Uwaga: nazwy pól w odpowiedziach API mogą się różnić między środowiskami. Moduł mapuje najczęściej używane aliasy.
+
+---
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/husk/husk-lockup-light.svg">
+  <img src="brand/husk/husk-lockup-dark.svg" alt="huSk" width="120">
+</picture>
+
+Zmiany w tym forku: **huSk** · projekt oryginalny: [IP-CAM/Packing-in-Motion-Shipping-Module-Opencart-v.3.x](https://github.com/IP-CAM/Packing-in-Motion-Shipping-Module-Opencart-v.3.x)
